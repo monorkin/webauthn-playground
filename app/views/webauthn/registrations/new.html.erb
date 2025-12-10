@@ -1,0 +1,13 @@
+<div class="card">
+  <h1>Register a Passkey</h1>
+
+  <%= form_with url: webauthn_registration_path, data: { controller: "webauthn--registration", webauthn__registration_options_value: @options.to_json } do |form| %>
+    <%= form.hidden_field :credential_id, data: { webauthn__registration_target: "credentialId" } %>
+    <%= form.hidden_field :client_data_json, data: { webauthn__registration_target: "clientDataJson" } %>
+    <%= form.hidden_field :attestation_object, data: { webauthn__registration_target: "attestationObject" } %>
+
+    <button type="button" data-action="webauthn--registration#register">
+      Register Passkey
+    </button>
+  <% end %>
+</div>

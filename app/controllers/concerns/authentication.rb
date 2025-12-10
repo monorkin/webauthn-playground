@@ -23,6 +23,7 @@ module Authentication
 
     def resume_session
       Current.session ||= find_session_by_cookie
+      Webauthn::Current.host = request.host
     end
 
     def find_session_by_cookie
