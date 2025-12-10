@@ -1,4 +1,23 @@
 <div class="card">
   <h1>You are authenticated!</h1>
+
   <%= button_to "Log out", session_path, method: :delete %>
+</div>
+
+<div class="card">
+  <h2>Passkeys</h2>
+  <% if Current.user.webauthn_credentials.any? %>
+    <ul class="credentials-list">
+      <% Current.user.webauthn_credentials.each do |credential| %>
+        <li>
+          <span>Registered <%= time_ago_in_words(credential.created_at) %> ago</span>
+          <%= button_to "Remove", webauthn_credential_path(credential), method: :delete %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No passkeys registered yet.</p>
+  <% end %>
+
+  <%= link_to "Add a passkey", new_webauthn_registration_path %>
 </div>

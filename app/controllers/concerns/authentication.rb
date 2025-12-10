@@ -2,6 +2,7 @@ module Authentication
   extend ActiveSupport::Concern
 
   included do
+    before_action :set_webauthn_host
     before_action :require_authentication
     helper_method :authenticated?
   end
@@ -19,6 +20,10 @@ module Authentication
 
     def require_authentication
       resume_session || request_authentication
+    end
+
+    def set_webauthn_host
+      Webauthn::Current.host = request.host
     end
 
     def resume_session
