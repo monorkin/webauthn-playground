@@ -6,6 +6,6 @@
     <div class="flash notice"><%= flash[:notice] %></div>
   <% end %>
 
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address" %>
+  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", data: { "1p-ignore": true } %>
   <%= form.submit "Continue" %>
 <% end %>

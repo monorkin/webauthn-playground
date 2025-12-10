@@ -77,6 +77,7 @@ Rails.application.configure do
   # config.generators.apply_rubocop_autocorrect_after_generate!
 
   config.hosts = [
+    /\A(.*\.)?localhost(:\d+)\Z/,
     /\A.+\.ts.net(:\d+)?\Z/,
     /\A.+\.ngrok(-free)?.app\Z/
   ]
